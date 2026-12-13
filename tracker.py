@@ -25,8 +25,21 @@ def delete_expense():
         expenses.pop(num-1)
     else: print("Choose a valid number")
         
-      
+def filter_by_category():
+    cat = str(input("Enter a valid category: "))
+    found = []
+    for e in expenses:
+        if e["category"].lower() == cat.lower():
+            found.append(e)
+    if not found:
+        print("Category not found")    
+    
+    for num, f in enumerate(found, start=1):
+        print(f'\n[ Expense No.{num} ]\n')
+        print(f'Name: {f["name"]}')
+        print(f'Amount : ${f["amount"]}')        
 
 
-delete_expense()
+
+filter_by_category()
     
