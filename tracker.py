@@ -39,7 +39,11 @@ def filter_by_category():
         print(f'Name: {f["name"]}')
         print(f'Amount : ${f["amount"]}')        
 
+def total_spent():
+    total = 0
+    for e in expenses:
+        total += e["amount"]
+    return total   
 
-
-filter_by_category()
+print(total_spent())
     
