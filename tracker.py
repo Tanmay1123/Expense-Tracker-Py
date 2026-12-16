@@ -18,18 +18,15 @@ def view_expenses():
         print(f'Category: {e["category"]}')
         print(f'Amount : ${e["amount"]}')
 
-def delete_expense():
-    view_expenses()
-    num = int(input("Enter Expense No. to delete that expense: "))
-    if 1<= num <= len(expenses):
-        expenses.pop(num-1)
+def delete_expense(number):
+    if 1<= number <= len(expenses):
+        expenses.pop(number-1)
     else: print("Choose a valid number")
         
-def filter_by_category():
-    cat = str(input("Enter a valid category: "))
+def filter_by_category(category):
     found = []
     for e in expenses:
-        if e["category"].lower() == cat.lower():
+        if e["category"].lower() == category.lower():
             found.append(e)
     if not found:
         print("Category not found")    
@@ -45,5 +42,53 @@ def total_spent():
         total += e["amount"]
     return total   
 
-print(total_spent())
+status = 0
+while status != 6:
+    print('''
+----------- EXPENSE HUB -----------  
+
+        1. Add expenses
+        2. View expenses
+        3. Delete expenses
+        4. Filter expense by category
+        5. Total spent
+        6. Exit  
+''')
+    status = int(input("Choose a valid number: "))
+    if status in range(1,7):
+        match status:
+            case 1:
+                while True:
+                    choice = input("1. Add  2. Quit: ")
+                    if choice == '1':
+                        name = input("Expense Name: ")
+                        category = input("Expense Category: ")
+                        amount = int(input("expense Amount($): "))
+                        add_expense(name,category,amount)
+                    elif choice == '2':
+                        break
+            case 2:
+                view_expenses()
+            case 3:
+                while True:
+                    choice = input("1. Delete  2. Quit: ")  
+                    if choice == '1':
+                        view_expenses()
+                        number = int(input("Add the expense number to delete: "))
+                        delete_expense(number)
+                    elif choice == "2":
+                        break    
+            case 4:
+                while True:
+                    choice = input("1. Filter 2. Quit: ") 
+                    if choice == '1':
+                        category = input("Eneter a category: ")
+                        filter_by_category(category)
+                    if choice == '2':
+                        break
+            case 5:
+                print(total_spent())
+            case 6:
+                pass
+
     
