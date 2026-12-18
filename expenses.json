@@ -1,0 +1,27 @@
+[
+    {
+        "name": "Gluestick",
+        "category": "Supplies",
+        "amount": 45
+    },
+    {
+        "name": "Maggie",
+        "category": "Food",
+        "amount": 25
+    },
+    {
+        "name": "Apples",
+        "category": "Grocery",
+        "amount": 95
+    },
+    {
+        "name": "Pen",
+        "category": "Supplies",
+        "amount": 15
+    },
+    {
+        "name": "Mouse",
+        "category": "Setup",
+        "amount": 23
+    }
+]

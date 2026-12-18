@@ -1,12 +1,30 @@
-expenses = []
+import json
+import os
+
+def is_file():
+    if not os.path.exists("expenses.json"):
+        with open("expenses.json", "w") as f:
+            json.dump([], f)
+
+is_file()
+
+def load_expenses():
+    try: 
+        with open("expenses.json", "r") as f:
+            data = json.load(f)
+        return data
+    except json.JSONDecodeError:
+        return []
+
+def save_expenses():
+    with open("expenses.json","w") as f:
+        json.dump(expenses, f, indent =4)
+
+expenses = load_expenses()
 
 def add_expense(name,category,amount):
     expenses.append({"name": name,"category": category, "amount": amount})
-
-add_expense("Gluestick","Supplies",45)    
-add_expense("Maggie","Food",25)  
-add_expense("Apples","Grocery",95)  
-add_expense("Pen","Supplies",15)  
+    save_expenses()
 
 def view_expenses():
     print(f'\n{"-"*15} Your Expenses {"-"*15}\n')
@@ -16,13 +34,15 @@ def view_expenses():
         print(f'\n[ Expense No.{num} ]\n')
         print(f'Name: {e["name"]}')
         print(f'Category: {e["category"]}')
-        print(f'Amount : ${e["amount"]}')
+        print(f'Amount : ${e["amount"]}')    
 
 def delete_expense(number):
     if 1<= number <= len(expenses):
         expenses.pop(number-1)
-    else: print("Choose a valid number")
-        
+        save_expenses()
+    else:
+        print("Choose a valid number")
+    
 def filter_by_category(category):
     found = []
     for e in expenses:
@@ -90,5 +110,3 @@ while status != 6:
                 print(total_spent())
             case 6:
                 pass
-
-    
