@@ -14,6 +14,7 @@ def load_expenses():
             data = json.load(f)
         return data
     except json.JSONDecodeError:
+        print("Warning: expenses.json is broken. Starting empty.")
         return []
 
 def save_expenses():
