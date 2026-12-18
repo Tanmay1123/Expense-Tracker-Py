@@ -14,6 +14,7 @@ def load_expenses():
             data = json.load(f)
         return data
     except json.JSONDecodeError:
+        print("Could not read expenses.json, resetting list.")
         return []
 
 def save_expenses():
