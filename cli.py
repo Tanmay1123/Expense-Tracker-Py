@@ -9,9 +9,9 @@ def view_expenses(expenses):
         print("No expenses added yet.\n")
     for num, e in enumerate(expenses, start=1):
         print(f'\n[ Expense No.{num} ]\n')
-        print(f'Name: {e["name"]}')
-        print(f'Category: {e["category"]}')
-        print(f'Amount : ${e["amount"]}')  
+        print(f'Name: {e.name}')
+        print(f'Category: {e.category}')
+        print(f'Amount : ${e.amount}')  
 
 def main():
     try:
